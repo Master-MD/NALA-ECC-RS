@@ -1,0 +1,33 @@
+[package]
+name = "nala-ecc-rs"
+version = "2.3.0-nala.6.6.6"
+edition = "2024"
+license = "MIT"
+authors = [
+    "Affaan Mustafa (Upstream ECC)",
+    "Master-MD / NALA Engineering (100% Native Pure Safe Rust Clean-Room Rewrite)",
+]
+description = "100% Pure Safe Rust (Edition 2024, #![forbid(unsafe_code)], 0 External Crates, Zero-Python, Zero-Node.js) Agent Harness Performance Optimization System, ECC 2.0 Control Plane, GateGuard Security Shield, Bounded Harness Evaluator, Pi-Core Verifier, 14-Tool MCP Server & AAA 2-Click Dream/REA/RSI Cockpit (Synced with Upstream affaan-m/ECC v2.2.3 + Dec 2026 Main)"
+repository = "https://github.com/Master-MD/NALA-ECC-RS"
+readme = "README.md"
+keywords = ["ecc", "agent-harness", "gateguard", "mcp", "rust"]
+categories = ["command-line-utilities", "development-tools", "security"]
+
+[lib]
+name = "nala_ecc_rs"
+path = "src/lib.rs"
+
+[[bin]]
+name = "nala-ecc-rs"
+path = "src/main.rs"
+
+[dependencies]
+# 100% Pure Rust Standard Library — Zero external crate supply-chain attack surface,
+# instant cross-compilation across macOS (ARM64/x86_64), Linux (x86_64/ARM64 static musl), and Windows (x86_64).
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true

@@ -1,0 +1,33 @@
+name: NALA-ECC-RS Multi-OS Pure Safe Rust CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Verify Zero Crates & Zero Unsafe
+        shell: bash
+        run: |
+          grep -q '#!\[forbid(unsafe_code)\]' src/lib.rs
+          ! grep -E '^[a-z0-9_-]+\s*=' Cargo.toml | grep -vE '^(name|version|edition|license|authors|description|repository|readme|keywords|categories|path|opt-level|lto|codegen-units|panic|strip)\s*='
+      - name: Build & Test (Zero Warnings)
+        env:
+          RUSTFLAGS: "-D warnings"
+        run: cargo test --release
+      - name: Run Reproducible Cryptographic Claims & Zero-PII Audit
+        shell: bash
+        run: |
+          cargo build --release
+          ./target/release/nala-ecc-rs verify-claims
+          ./target/release/nala-ecc-rs audit-pii .

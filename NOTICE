@@ -1,0 +1,14 @@
+NALA-ECC-RS (`v2.3.0-nala.6.6.6`)
+Clean-Room Pure Safe Rust Implementation synchronized with Upstream ECC (`affaan-m/ECC` v2.2.3 + Dec 2026 main).
+
+Original Upstream Project:
+  ECC — Agent Harness Performance Optimization System
+  Copyright (c) 2026 Affaan Mustafa
+  Repository: https://github.com/affaan-m/ECC
+  License: MIT License
+
+NALA-ECC-RS Additions (100% Pure Safe Rust Edition 2024, 0 External Crates,
+GateGuard Zero-ReDoS Secret Capture, Bounded Harness Eval, CAS Loopback Server,
+14-Tool MCP Server, AAA 2-Click Dream/REA/RSI Cockpit):
+  Copyright (c) 2026 Master-MD / NALA Engineering
+  License: MIT License

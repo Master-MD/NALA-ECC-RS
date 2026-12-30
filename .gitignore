@@ -1,0 +1,8 @@
+/target/
+*.DS_Store
+.DS_Store
+.env
+.env.*
+*.log
+*.bak
+.nala_ecc_state/
